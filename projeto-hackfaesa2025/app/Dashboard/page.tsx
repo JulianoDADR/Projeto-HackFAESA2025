@@ -1,10 +1,11 @@
 import Image from "next/image";
+import SaudeSoloDashboard from "@/app/components/SaudeSoloDashboard";
 
 export default function Dashboard() {
   return (
-    <div>
-      <main className="h-[82vh]">
-      <h1>Gabriel vai comer mulher</h1>
+    <div className="mb-26">
+      <main >
+        <SaudeSoloDashboard />
       </main>
     </div>
   );

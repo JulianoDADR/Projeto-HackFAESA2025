@@ -17,32 +17,32 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <header className="p-5 bg-white">
-          <h1 className="font-bold text-black">Gestão Preventida de inendios e queimadas</h1>
+          <h1 className="font-bold text-black">Gestão Ecológica Preventiva</h1>
           </header>
         {children}
-        <nav>
-          <menu className="flex justify-evenly">
+        <nav className="fixed bottom-0 left-0 z-50 w-full bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1),0_-2px_4px_-2px_rgba(0,0,0,0.1)] dark:bg-gray-800">
+          <menu className="bg-white flex justify-evenly">
             <li>
-              <Link className="px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200" href="/">
-                <figure className="w-6 h-6 rounded-sm bg-black">f</figure>
+              <Link className="text-center px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200" href="/">
+                <figure className="w-6 h-6 rounded-sm bg-black">G</figure>
                 Mapa de risco
               </Link>
             </li>
             <li>
-              <Link href="/Dashboard" className="px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200">
-                <figure className="w-6 h-6 rounded-sm bg-black">f</figure>
+              <Link href="/Dashboard" className="text-center px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200">
+                <figure className="w-6 h-6 rounded-sm bg-black">G</figure>
                 Dashboard
               </Link>
             </li>
             <li>
-              <Link href="/Agente" className="px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200">
-                <figure className="w-6 h-6 rounded-sm bg-black">f</figure>
+              <Link href="/Agente" className="text-center px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200">
+                <figure className="w-6 h-6 rounded-sm bg-black">G</figure>
                 Assistente de IA
               </Link>
             </li>
             <li>
-              <Link href="/MeuTerreno" className="px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200">
-                <figure className="w-6 h-6 rounded-sm bg-black">f</figure>
+              <Link href="/MeuTerreno" className="text-center px-4 py-2 flex flex-col justify-center items-center hover:bg-green-200">
+                <figure className="w-6 h-6 rounded-sm bg-black">G</figure>
                 Meu terreno
               </Link>
             </li>

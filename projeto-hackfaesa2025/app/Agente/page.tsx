@@ -1,10 +1,11 @@
 import Image from "next/image";
+import AgenteChatBot from "../components/AgenteChatBot";
 
 export default function Agente() {
   return (
     <div>
-      <main className="h-[82vh]">
-      <h1>Juliano vai fazer menage</h1>
+      <main >
+        <AgenteChatBot/>
       </main>
     </div>
   );

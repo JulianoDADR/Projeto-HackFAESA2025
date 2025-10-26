@@ -1,13 +1,10 @@
-// components/Dashboard.jsx
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-// O MESMO arquivo GeoJSON
 const LOCAL_GEOJSON_URL = '/focos_10min_20251025_0300.geojson';
 
-// Estilos para o Dashboard
 const styles = {
   container: { padding: '16px', fontFamily: 'Arial, sans-serif' },
   statsRow: { display: 'flex', justifyContent: 'space-around', marginBottom: '20px' },
@@ -20,12 +17,11 @@ const styles = {
   detailsContainer: { background: 'white', border: '1px solid #ccc', padding: '16px', marginTop: '20px', borderRadius: '8px' }
 };
 
-export default function Dashboard() {
+export default function DashboardPanel() {
   const [allFeatures, setAllFeatures] = useState([]);
   const [selectedFeature, setSelectedFeature] = useState(null);
   const [error, setError] = useState(null);
 
-  // 1. Carregar os dados
   useEffect(() => {
     fetch(LOCAL_GEOJSON_URL)
       .then(response => response.json())
@@ -33,20 +29,16 @@ export default function Dashboard() {
       .catch(err => setError('Falha ao carregar dados.'));
   }, []);
 
-  // 2. Processar Dados para Insights (useMemo para performance)
   const insights = useMemo(() => {
     if (allFeatures.length === 0) return { total: 0, ultimoFoco: 'N/A', dataPorHora: [] };
 
-    // Insight 1: Contagem Total
     const total = allFeatures.length;
 
-    // Insight 2: Último Foco
     const ultimo = allFeatures.sort((a, b) => 
       new Date(b.properties.data) - new Date(a.properties.data)
     )[0];
     const ultimoFocoData = new Date(ultimo.properties.data).toLocaleString('pt-BR');
 
-    // Insight 3: Gráfico por Hora
     const hourlyCounts = Array(24).fill(0).map((_, i) => ({ name: `${i}h`, focos: 0 }));
     allFeatures.forEach(feature => {
       const hora = new Date(feature.properties.data).getHours();
@@ -62,7 +54,6 @@ export default function Dashboard() {
   return (
     <div style={styles.container}>
 
-      {/* --- CARDS DE INSIGHTS --- */}
       <div style={styles.statsRow}>
         <div style={styles.statCard}>
           <div style={styles.statValue}>{insights.total}</div>
@@ -74,7 +65,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* --- GRÁFICO (Nossa sugestão) --- */}
       <h3>Focos por Hora do Dia</h3>
       <div style={styles.chartContainer}>
         <ResponsiveContainer width="100%" height="100%">
@@ -88,7 +78,6 @@ export default function Dashboard() {
         </ResponsiveContainer>
       </div>
 
-      {/* --- LISTA E DETALHES (Como no wireframe) --- */}
       <h3>Lista de Queimadas</h3>
       <div style={styles.listContainer}>
         {allFeatures.map((feature, index) => (
@@ -102,7 +91,6 @@ export default function Dashboard() {
         ))}
       </div>
 
-      {/* --- DETALHES AO CLICAR --- */}
       {selectedFeature && (
         <div style={styles.detailsContainer}>
           <h4>Detalhes do Foco</h4>
